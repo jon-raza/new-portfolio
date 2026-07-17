@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio | Creative Developer</title>
+    <style>
+        :root {
+            --bg: #0a0a0f;
+            --card-bg: rgba(20, 20, 35, 0.7);
+            --accent1: #ff2d75;
+            --accent2: #00d4ff;
+            --accent3: #7b2fff;
+            --accent4: #ff9f1c;
+            --text: #e0e0e0;
+            --text-secondary: #a0a0b8;
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --glass-shadow: rgba(0, 0, 0, 0.5);
+            --glow-1: rgba(255, 45, 117, 0.5);
+            --glow-2: rgba(0, 212, 255, 0.5);
+            --glow-3: rgba(123, 47, 255, 0.5);
+            --glow-4: rgba(255, 159, 28, 0.5);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Poppins', 'Inter', system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            overflow-x: hidden;
+            line-height: 1.6;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* ==================== PARTICLE CANVAS ==================== */
+        #particleCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* ==================== MAIN WRAPPER ==================== */
+        .main-wrapper {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ==================== NAVIGATION ==================== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 1.2rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(10, 10, 15, 0.75);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--glass-border);
+            transition: all 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            padding: 0.8rem 3rem;
+            background: rgba(10, 10, 15, 0.9);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--accent2), var(--accent3));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -1px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 0.3rem 0;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent2);
+            transition: width 0.3s ease;
+            border-radius: 2px;
+        }
+
+        .nav-links a:hover {
+            color: #fff;
+        }
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .btn-contact {
+            background: linear-gradient(135deg, var(--accent2), var(--accent3));
+            border: none;
+            padding: 0.6rem 1.5rem;
+            border-radius: 50px;
+            color: #fff;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+            letter-spacing: 0.5px;
+            box-shadow: 0 0 25px rgba(0, 212, 255, 0.3);
+        }
+
+        .btn-contact:hover {
+            box-shadow: 0 0 40px rgba(0, 212, 255, 0.6);
+            transform: translateY(-2px);
+        }
+
+        /* Mobile menu toggle */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            z-index: 1001;
+        }
+        .menu-toggle span {
+            width: 28px;
+            height: 2.5px;
+            background: #fff;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+        .menu-toggle.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+        .menu-toggle.active span:nth-child(2) {
+            opacity: 0;
+        }
+        .menu-toggle.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+
+        /* ==================== HERO SECTION ==================== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8rem 3rem 4rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            animation: fadeInUp 1s ease forwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            padding: 0.5rem 1.4rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            color: var(--accent2);
+            letter-spacing: 1px;
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 1s ease 0.2s forwards;
+            opacity: 0;
+            animation-fill-mode: forwards;
+        }
+
+        .hero h1 {
+            font-size: 4.5rem;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+            letter-spacing: -2px;
+            animation: fadeInUp 1s ease 0.35s forwards;
+            opacity: 0;
+            animation-fill-mode: forwards;
+        }
+
+        .hero h1 .gradient-text {
+            background: linear-gradient(135deg, var(--accent1), var(--accent2), var(--accent3));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-size: 200% 200%;
+            animation: gradientShift 4s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0%,
+            100% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            max-width: 550px;
+            margin: 0 auto 2.5rem;
+            animation: fadeInUp 1s ease 0.5s forwards;
+            opacity: 0;
+            animation-fill-mode: forwards;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s ease 0.65s forwards;
+            opacity: 0;
+            animation-fill-mode: forwards;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent1), var(--accent3));
+            border: none;
+            padding: 0.85rem 2.2rem;
+            border-radius: 50px;
+            color: #fff;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            letter-spacing: 0.5px;
+            box-shadow: 0 0 30px rgba(255, 45, 117, 0.35);
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn-primary:hover {
+            box-shadow: 0 0 50px rgba(255, 45, 117, 0.6);
+            transform: translateY(-3px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--glass-border);
+            padding: 0.85rem 2.2rem;
+            border-radius: 50px;
+            color: #fff;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            letter-spacing: 0.5px;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn-outline:hover {
+            border-color: var(--accent2);
+            box-shadow: 0 0 25px rgba(0, 212, 255, 0.25);
+            transform: translateY(-3px);
+        }
+
+        /* ==================== PROJECTS SECTION ==================== */
+        .projects-section {
+            padding: 5rem 3rem 7rem;
+            position: relative;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+        .section-header .section-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--glass-border);
+            padding: 0.4rem 1.2rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            color: var(--accent4);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+        .section-header h2 {
+            font-size: 3rem;
+            font-weight: 900;
+            letter-spacing: -1px;
+            background: linear-gradient(135deg, #fff, #c0c0d0);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .section-header p {
+            color: var(--text-secondary);
+            max-width: 500px;
+            margin: 0.8rem auto 0;
+            font-size: 1.05rem;
+        }
+
+        /* Cards Grid */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Individual Card */
+        .project-card {
+            background: var(--card-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 2rem 1.8rem 1.8rem;
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1.2);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 8px 32px var(--glass-shadow);
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at center, transparent 60%, rgba(255, 255, 255, 0.015) 100%);
+            transition: all 0.5s ease;
+            pointer-events: none;
+        }
+
+        .project-card:hover {
+            transform: translateY(-12px);
+            border-color: rgba(255, 255, 255, 0.3);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+        }
+        .project-card:hover::before {
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Card-specific glow borders */
+        .project-card.card-kawasaki {
+            border-top: 3px solid #00ff88;
+            box-shadow: 0 8px 32px rgba(0, 255, 136, 0.15);
+        }
+        .project-card.card-kawasaki:hover {
+            box-shadow: 0 20px 50px rgba(0, 255, 136, 0.35);
+        }
+
+        .project-card.card-ideas {
+            border-top: 3px solid #ffb800;
+            box-shadow: 0 8px 32px rgba(255, 184, 0, 0.15);
+        }
+        .project-card.card-ideas:hover {
+            box-shadow: 0 20px 50px rgba(255, 184, 0, 0.35);
+        }
+
+        .project-card.card-fastfood {
+            border-top: 3px solid #ff4757;
+            box-shadow: 0 8px 32px rgba(255, 71, 87, 0.15);
+        }
+        .project-card.card-fastfood:hover {
+            box-shadow: 0 20px 50px rgba(255, 71, 87, 0.35);
+        }
+
+        .project-card.card-games {
+            border-top: 3px solid #7c4dff;
+            box-shadow: 0 8px 32px rgba(124, 77, 255, 0.15);
+        }
+        .project-card.card-games:hover {
+            box-shadow: 0 20px 50px rgba(124, 77, 255, 0.35);
+        }
+
+        .card-icon {
+            width: 55px;
+            height: 55px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin-bottom: 0.3rem;
+            position: relative;
+            z-index: 1;
+        }
+        .card-kawasaki .card-icon {
+            background: rgba(0, 255, 136, 0.15);
+            color: #00ff88;
+        }
+        .card-ideas .card-icon {
+            background: rgba(255, 184, 0, 0.15);
+            color: #ffb800;
+        }
+        .card-fastfood .card-icon {
+            background: rgba(255, 71, 87, 0.15);
+            color: #ff4757;
+        }
+        .card-games .card-icon {
+            background: rgba(124, 77, 255, 0.15);
+            color: #7c4dff;
+        }
+
+        .project-card h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #fff;
+            letter-spacing: -0.5px;
+            position: relative;
+            z-index: 1;
+        }
+        .project-card .card-tag {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            padding: 0.25rem 0.8rem;
+            border-radius: 50px;
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--text-secondary);
+            align-self: flex-start;
+            position: relative;
+            z-index: 1;
+        }
+        .project-card p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.7;
+            flex-grow: 1;
+            position: relative;
+            z-index: 1;
+        }
+        .project-card .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 0.5rem;
+            position: relative;
+            z-index: 1;
+        }
+        .project-card .tech-stack {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+        .project-card .tech-stack span {
+            font-size: 0.7rem;
+            font-weight: 600;
+            padding: 0.3rem 0.7rem;
+            border-radius: 50px;
+            background: rgba(255, 255, 255, 0.05);
+            color: #ccc;
+            letter-spacing: 0.5px;
+        }
+        .project-card .demo-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            padding: 0.5rem 1.1rem;
+            border-radius: 50px;
+            background: rgba(255, 255, 255, 0.08);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+        .project-card .demo-link:hover {
+            background: rgba(255, 255, 255, 0.16);
+            border-color: rgba(255, 255, 255, 0.4);
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
+        }
+        .project-card .demo-link .arrow {
+            transition: transform 0.3s ease;
+        }
+        .project-card .demo-link:hover .arrow {
+            transform: translateX(4px);
+        }
+
+        /* ==================== FOOTER ==================== */
+        .footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            border-top: 1px solid var(--glass-border);
+            position: relative;
+            z-index: 1;
+        }
+        .footer span {
+            background: linear-gradient(135deg, var(--accent2), var(--accent3));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 700;
+        }
+
+        /* ==================== SCROLL INDICATOR ==================== */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounceDown 2s ease infinite;
+            z-index: 2;
+            cursor: pointer;
+        }
+        .scroll-indicator .mouse {
+            width: 26px;
+            height: 40px;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            border-radius: 20px;
+            position: relative;
+            display: flex;
+            justify-content: center;
+        }
+        .scroll-indicator .mouse .dot {
+            width: 5px;
+            height: 8px;
+            background: #fff;
+            border-radius: 10px;
+            position: absolute;
+            top: 8px;
+            animation: scrollWheel 1.5s ease infinite;
+        }
+        @keyframes bounceDown {
+            0%,
+            100% {
+                transform: translateX(-50%) translateY(0);
+            }
+            50% {
+                transform: translateX(-50%) translateY(12px);
+            }
+        }
+        @keyframes scrollWheel {
+            0% {
+                opacity: 1;
+                top: 8px;
+            }
+            100% {
+                opacity: 0;
+                top: 24px;
+            }
+        }
+
+        /* ==================== RESPONSIVE ==================== */
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 1rem 1.5rem;
+            }
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 70%;
+                height: 100vh;
+                background: rgba(10, 10, 15, 0.95);
+                backdrop-filter: blur(25px);
+                -webkit-backdrop-filter: blur(25px);
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                gap: 2rem;
+                transition: right 0.4s ease;
+                z-index: 1000;
+            }
+            .nav-links.active {
+                right: 0;
+            }
+            .menu-toggle {
+                display: flex;
+            }
+            .hero h1 {
+                font-size: 2.8rem;
+                letter-spacing: -1px;
+            }
+            .hero {
+                padding: 7rem 1.5rem 3rem;
+            }
+            .hero p {
+                font-size: 1rem;
+            }
+            .projects-section {
+                padding: 3rem 1.5rem 5rem;
+            }
+            .section-header h2 {
+                font-size: 2.2rem;
+            }
+            .cards-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            .project-card {
+                padding: 1.5rem;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            .btn-primary,
+            .btn-outline {
+                width: 100%;
+                text-align: center;
+            }
+        }
+
+        /* ==================== SMOOTH SCROLL ==================== */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Selection */
+        ::selection {
+            background: var(--accent2);
+            color: #000;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Particle Background Canvas -->
+    <canvas id="particleCanvas"></canvas>
+
+    <!-- Main Content -->
+    <div class="main-wrapper">
+
+        <!-- Navigation -->
+        <nav class="navbar" id="navbar">
+            <div class="logo" onclick="window.scrollTo({top:0,behavior:'smooth'})">✦ Jon Raza</div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><button class="btn-contact" onclick="document.getElementById('projects').scrollIntoView({behavior:'smooth'})">My Work</button></li>
+            </ul>
+            <div class="menu-toggle" id="menuToggle" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <section class="hero" id="home">
+            <div class="hero-content">
+                <div class="hero-badge">🚀 Full Stack Developer</div>
+                <h1>Building the<br><span class="gradient-text">Future Web</span></h1>
+                <p>I craft stunning, high-performance web experiences with modern technologies. Check out my latest projects below — each built with passion and precision.</p>
+                <div class="hero-buttons">
+                    <a href="#projects" class="btn-primary">✨ View Projects</a>
+                    <a href="#contact" class="btn-outline">📬 Get In Touch</a>
+                </div>
+            </div>
+            <div class="scroll-indicator" onclick="document.getElementById('projects').scrollIntoView({behavior:'smooth'})">
+                <div class="mouse"><div class="dot"></div></div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section class="projects-section" id="projects">
+            <div class="section-header">
+                <div class="section-badge">🔥 Recent Work</div>
+                <h2>Featured Projects</h2>
+                <p>Four unique websites crafted in the last few days — each with a distinct vibe and purpose.</p>
+            </div>
+
+            <div class="cards-grid">
+
+                <!-- Card 1: Kawasaki -->
+                <div class="project-card card-kawasaki">
+                    <div class="card-icon">🏍️</div>
+                    <span class="card-tag">Motorcycle Brand</span>
+                    <h3>Kawasaki Inspired</h3>
+                    <p>
+                        A high-octane brand showcase capturing the raw power and aggressive spirit of Kawasaki motorcycles. Bold typography, dark aesthetics, and immersive visuals create an adrenaline-fueled browsing experience that revs up excitement from the first scroll.
+                    </p>
+                    <div class="card-footer">
+                        <div class="tech-stack">
+                            <span>HTML5</span>
+                            <span>CSS3</span>
+                            <span>GSAP</span>
+                            <span>JS</span>
+                        </div>
+                        <a href="https://your-demo-link.com/kawasaki" target="_blank" rel="noopener" class="demo-link">
+                            Live Demo <span class="arrow">→</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Card 2: Ideas Platform -->
+                <div class="project-card card-ideas">
+                    <div class="card-icon">💡</div>
+                    <span class="card-tag">Creative Platform</span>
+                    <h3>Ideas Hub</h3>
+                    <p>
+                        A vibrant collaborative space where innovative minds converge to share, refine, and launch groundbreaking ideas. Clean UI with smooth animations and an intuitive layout makes brainstorming feel effortless and inspiring.
+                    </p>
+                    <div class="card-footer">
+                        <div class="tech-stack">
+                            <span>React</span>
+                            <span>Tailwind</span>
+                            <span>Framer</span>
+                            <span>Node.js</span>
+                        </div>
+                        <a href="https://your-demo-link.com/ideas" target="_blank" rel="noopener" class="demo-link">
+                            Live Demo <span class="arrow">→</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Card 3: Fast Food -->
+                <div class="project-card card-fastfood">
+                    <div class="card-icon">🍔</div>
+                    <span class="card-tag">Food Delivery</span>
+                    <h3>Fast Food Frenzy</h3>
+                    <p>
+                        A mouth-watering fast food ordering website with an irresistible design that makes every burger, pizza, and wrap look delectable. Seamless menu navigation, animated food cards, and a blazing-fast checkout UI that converts visitors into hungry customers instantly.
+                    </p>
+                    <div class="card-footer">
+                        <div class="tech-stack">
+                            <span>Vue.js</span>
+                            <span>SCSS</span>
+                            <span>GSAP</span>
+                            <span>Firebase</span>
+                        </div>
+                        <a href="https://your-demo-link.com/fastfood" target="_blank" rel="noopener" class="demo-link">
+                            Live Demo <span class="arrow">→</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Card 4: Iconic Games -->
+                <div class="project-card card-games">
+                    <div class="card-icon">🎮</div>
+                    <span class="card-tag">Gaming Hub</span>
+                    <h3>Iconic Games Vault</h3>
+                    <p>
+                        A nostalgic yet modern tribute to legendary video games that shaped generations. Pixel-perfect retro aesthetics blended with contemporary UI patterns. Browse iconic titles, read lore snippets, and relive gaming history through an immersive digital museum experience.
+                    </p>
+                    <div class="card-footer">
+                        <div class="tech-stack">
+                            <span>Next.js</span>
+                            <span>Three.js</span>
+                            <span>CSS</span>
+                            <span>MongoDB</span>
+                        </div>
+                        <a href="https://your-demo-link.com/games" target="_blank" rel="noopener" class="demo-link">
+                            Live Demo <span class="arrow">→</span>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer" id="contact">
+            <p>© 2026 <span>Portfolio</span> — Crafted with passion & pixels. | Demo links are placeholders — update them as needed.</p>
+        </footer>
+
+    </div>
+
+    <script>
+        // ==================== PARTICLE BACKGROUND ====================
+        const canvas = document.getElementById('particleCanvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let mouseX = -1000;
+        let mouseY = -1000;
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', () => {
+            resizeCanvas();
+            initParticles();
+        });
+
+        class Particle {
+            constructor() {
+                this.reset();
+                this.y = Math.random() * canvas.height;
+            }
+            reset() {
+                this.x = Math.random() * canvas.width;
+                this.y = -20;
+                this.size = Math.random() * 2.5 + 0.8;
+                this.speedX = (Math.random() - 0.5) * 0.4;
+                this.speedY = Math.random() * 0.7 + 0.3;
+                this.opacity = Math.random() * 0.7 + 0.2;
+                this.life = Math.random() * 300 + 200;
+                this.maxLife = this.life;
+                this.hue = Math.floor(Math.random() * 60) + 260; // blue-purple range
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                this.life--;
+                // Gentle attraction towards mouse
+                const dx = mouseX - this.x;
+                const dy = mouseY - this.y;
+                const dist = Math.sqrt(dx * dx + dy * dy);
+                if (dist < 180 && dist > 1) {
+                    const force = 0.015;
+                    this.speedX += (dx / dist) * force;
+                    this.speedY += (dy / dist) * force;
+                }
+                // Damping
+                this.speedX *= 0.999;
+                this.speedY *= 0.999;
+                if (this.life <= 0 || this.y > canvas.height + 30 || this.x < -30 || this.x > canvas.width + 30) {
+                    this.reset();
+                    this.y = -20;
+                    this.life = this.maxLife;
+                }
+            }
+            draw(ctx) {
+                const alpha = Math.min(this.opacity, this.life / this.maxLife);
+                const gradient = ctx.createRadialGradient(this.x, this.y, 0, this.x, this.y, this.size * 2);
+                gradient.addColorStop(0, `hsla(${this.hue}, 80%, 65%, ${alpha})`);
+                gradient.addColorStop(1, `hsla(${this.hue}, 80%, 65%, 0)`);
+                ctx.fillStyle = gradient;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size * 2, 0, Math.PI * 2);
+                ctx.fill();
+                // Core
+                ctx.fillStyle = `hsla(${this.hue}, 90%, 75%, ${alpha * 1.2})`;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size * 0.7, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function initParticles() {
+            const count = Math.min(Math.floor((canvas.width * canvas.height) / 8000), 160);
+            particles = [];
+            for (let i = 0; i < count; i++) {
+                particles.push(new Particle());
+            }
+        }
+        initParticles();
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => {
+                p.update();
+                p.draw(ctx);
+            });
+            // Draw subtle connection lines between close particles
+            for (let i = 0; i < particles.length; i++) {
+                for (let j = i + 1; j < particles.length; j++) {
+                    const dx = particles[i].x - particles[j].x;
+                    const dy = particles[i].y - particles[j].y;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+                    if (dist < 100) {
+                        const alpha = (1 - dist / 100) * 0.12;
+                        ctx.strokeStyle = `rgba(180,180,255,${alpha})`;
+                        ctx.lineWidth = 0.5;
+                        ctx.beginPath();
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(particles[j].x, particles[j].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+            requestAnimationFrame(animateParticles);
+        }
+        animateParticles();
+
+        // Mouse tracking
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+        });
+        document.addEventListener('mouseleave', () => {
+            mouseX = -1000;
+            mouseY = -1000;
+        });
+        // Touch tracking
+        document.addEventListener('touchmove', (e) => {
+            mouseX = e.touches[0].clientX;
+            mouseY = e.touches[0].clientY;
+        }, { passive: true });
+        document.addEventListener('touchend', () => {
+            mouseX = -1000;
+            mouseY = -1000;
+        });
+
+        // ==================== NAVBAR SCROLL EFFECT ====================
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 60) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // ==================== MOBILE MENU TOGGLE ====================
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+
+        function toggleMenu() {
+            menuToggle.classList.toggle('active');
+            navLinks.classList.toggle('active');
+        }
+
+        // Close menu when a link is clicked
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                menuToggle.classList.remove('active');
+                navLinks.classList.remove('active');
+            });
+        });
+        navLinks.querySelector('.btn-contact').addEventListener('click', () => {
+            menuToggle.classList.remove('active');
+            navLinks.classList.remove('active');
+        });
+
+        // ==================== INTERSECTION OBSERVER FOR CARDS ====================
+        const cards = document.querySelectorAll('.project-card');
+        const observerOptions = {
+            threshold: 0.2,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        cards.forEach((card, index) => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(40px)';
+            card.style.transition = `all 0.6s cubic-bezier(0.25, 0.8, 0.25, 1) ${index * 0.12}s`;
+            observer.observe(card);
+        });
+
+        // Trigger initial check
+        setTimeout(() => {
+            cards.forEach(card => observer.observe(card));
+        }, 300);
+
+        console.log('%c✨ Portfolio Ready! %cUpdate the demo links in the href attributes.',
+            'font-size:1.2em;font-weight:bold;color:#00d4ff;',
+            'color:#a0a0b8;');
+        console.log('%c🔗 Demo links are placeholders — replace them with your actual URLs.',
+            'color:#ffb800;');
+        console.log('%c🏍️ Kawasaki | 💡 Ideas | 🍔 Fast Food | 🎮 Iconic Games',
+            'color:#ff2d75;font-size:1.1em;');
+    </script>
+</body>
+</html>
